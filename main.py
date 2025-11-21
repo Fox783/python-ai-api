@@ -1,10 +1,14 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 
+from Articulos import router as articulos_router
+
 from sql_generator import generar_sql, es_segura
 from db import ejecutar_query
 
 app = FastAPI()
+
+app.include_router(articulos_router)
 
 class Pregunta(BaseModel):
     prompt: str
